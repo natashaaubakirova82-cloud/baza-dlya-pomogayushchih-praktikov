@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База для помогающих практиков — Claude</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+
+  :root {
+    --ink: #1c2b24;
+    --paper: #faf8f2;
+    --warm: #f3efe5;
+    --accent: #2d5a45;
+    --accent2: #3a6b52;
+    --gold: #b8975a;
+    --gold-light: #f0e8d4;
+    --muted: #7a7060;
+    --border: #d8d0be;
+    --code-bg: #1c2b24;
+    --code-text: #d4e8dc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* ───── ШАПКА ───── */
+  header {
+    background: linear-gradient(160deg, #1c2b24 0%, #2d5a45 50%, #1c2b24 100%);
+    color: var(--paper);
+    padding: 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(184,151,90,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-inner {
+    position: relative;
+    padding: 50px 40px 44px;
+  }
+  header .eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .logo-triquetra {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .logo-text-block {
+    text-align: left;
+  }
+  .logo-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(28px, 4.5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  header .header-desc {
+    color: #a8c4b4;
+    font-size: 14px;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    letter-spacing: 0.03em;
+  }
+  /* Авторы */
+  .header-authors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .authors-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .authors-names {
+    font-size: 13px;
+    color: #c8d8cc;
+    letter-spacing: 0.08em;
+  }
+  /* Соцсети в шапке */
+  .header-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .soc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: 1px solid rgba(184,151,90,0.45);
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    color: #d4e8dc;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .soc-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184,151,90,0.08);
+  }
+  .soc-icon { font-size: 14px; }
+
+  /* ───── НАВИГАЦИЯ ───── */
+  nav {
+    background: var(--accent);
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    list-style: none;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  nav a {
+    display: block;
+    padding: 13px 14px;
+    font-size: 12px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    color: rgba(212,232,220,0.8);
+    text-decoration: none;
+    transition: color 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* ───── СОДЕРЖАНИЕ ───── */
+  .toc-section {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 40px;
+  }
+  .toc-section h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .toc-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(45,90,69,0.12);
+  }
+  .toc-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 30px;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .toc-text { font-size: 14px; line-height: 1.4; }
+
+  /* ───── ОСНОВНОЙ КОНТЕНТ ───── */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  section.lesson {
+    padding-top: 80px;
+    border-top: 2px solid var(--border);
+    margin-top: 60px;
+  }
+  section.lesson:first-child { border-top: none; margin-top: 0; }
+
+  .lesson-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .lesson-number {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 65px;
+  }
+  .lesson-meta { flex: 1; }
+  .lesson-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  h2.lesson-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    color: var(--ink);
+  }
+  h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 28px 0 10px;
+  }
+
+  p { margin-bottom: 18px; }
+
+  /* Вступительный блок */
+  .lead {
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #3a3530;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Блок идеи */
+  .idea-box {
+    background: var(--accent);
+    color: var(--paper);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .idea-box .label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .idea-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #c8e0d0;
+    margin: 0;
+  }
+
+  /* Правило / выделение */
+  .highlight {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+    font-style: italic;
+  }
+  .highlight strong { font-style: normal; }
+
+  /* Список шагов */
+  .steps { list-style: none; counter-reset: step-counter; margin: 20px 0; }
+  .steps li {
+    counter-increment: step-counter;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step-counter);
+    min-width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* Обычный список */
+  ul.plain { margin: 16px 0 20px 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 10px; }
+
+  /* Блоки "задание" */
+  .task-box {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .task-box .task-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .task-box h4 { margin: 0 0 12px; color: var(--ink); }
+  .checklist { list-style: none; margin: 0; }
+  .checklist li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Промт / код */
+  .prompt-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'SF Mono', 'Consolas', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-left: 3px solid var(--gold);
+  }
+  .prompt-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* Карточки сравнения */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card p { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* Предупреждение */
+  .warning {
+    background: #f5f2e8;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .warning strong { color: #8b7020; }
+
+  /* Разделитель серий */
+  .series-nav {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+    margin: 28px 0;
+  }
+  .series-nav .snav-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .series-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .series-nav li { font-size: 13px; }
+  .series-nav .current { font-weight: 600; color: var(--accent); }
+
+  /* Чек-лист финала */
+  .final-check {
+    background: #eef5f0;
+    border: 1px solid #90b89a;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .final-check h4 { color: var(--accent); margin-top: 0; }
+
+  /* Примечание */
+  .footnote {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--ink);
+    color: #6a8070;
+    text-align: center;
+    padding: 0;
+  }
+  .footer-inner {
+    padding: 44px 40px 36px;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .footer-school {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c8d8cc;
+  }
+  .footer-authors {
+    font-size: 14px;
+    color: #8aa898;
+    margin-bottom: 22px;
+    letter-spacing: 0.04em;
+  }
+  .footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .footer-soc {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border: 1px solid rgba(184,151,90,0.35);
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    color: #a0c0b0;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .footer-soc:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(184,151,90,0.3);
+    margin: 0 auto 16px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: #4a6858;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    header .header-inner, nav { padding-left: 20px; padding-right: 20px; }
+    main, .toc-section { padding-left: 20px; padding-right: 20px; }
+    .lesson-number { font-size: 36px; min-width: 45px; }
+    nav ul { gap: 0; }
+    nav a { padding: 11px 9px; font-size: 11px; }
+    .header-socials { gap: 7px; }
+    .soc-btn { padding: 7px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-logo">
+      <!-- Трилистник SVG -->
+      <svg class="logo-triquetra" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.05)"/>
+        <!-- Трилистник (triquetra) из трёх пересекающихся окружностей -->
+        <circle cx="40" cy="26" r="18" stroke="rgba(255,255,255,0.6)" stroke-width="1.8" fill="none"/>
+        <circle cx="28" cy="50" r="18" stroke="rgba(255,255,255,0.6)" stroke-width="1.8" fill="none"/>
+        <circle cx="52" cy="50" r="18" stroke="rgba(255,255,255,0.6)" stroke-width="1.8" fill="none"/>
+        <circle cx="40" cy="38" r="4" fill="rgba(255,255,255,0.9)"/>
+      </svg>
+      <div class="logo-text-block">
+        <div class="logo-title">Школа Экспертов</div>
+        <div class="logo-sub">реальный проект</div>
+      </div>
+    </div>
+    <div class="eyebrow">ИИнструменты · Полное руководство</div>
+    <h1>База для помогающих практиков</h1>
+    <p class="header-desc">16 уроков — от регистрации до полной автоматизации с Claude</p>
+    <div class="header-authors">
+      <div class="authors-divider"></div>
+      <span class="authors-names">Наталья Аубакирова · Людмила Креймер</span>
+      <div class="authors-divider"></div>
+    </div>
+    <div class="header-socials">
+      <a href="https://t.me/shkola_ekspertov" class="soc-btn" target="_blank">
+        <span class="soc-icon">✈</span> Telegram
+      </a>
+      <a href="https://youtube.com/@shkolaexpertov?si=s-jHv4hovDUkN4vR" class="soc-btn" target="_blank">
+        <span class="soc-icon">▶</span> YouTube
+      </a>
+      <a href="https://max.ru/join/IXE8oD3i6Gd_HklgAJl3GT_2jKRJwap1Jval1oArG7g" class="soc-btn" target="_blank">
+        <span class="soc-icon">◈</span> Max
+      </a>
+      <a href="https://www.instagram.com/shkola_ekspertov?igsh=MTB4cGJla2J1d2h0cQ==" class="soc-btn" target="_blank">
+        <span class="soc-icon">◎</span> Instagram*
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#l1">1. Введение</a></li>
+    <li><a href="#l2">2. Регистрация</a></li>
+    <li><a href="#l3">3. Настройки</a></li>
+    <li><a href="#l4">4. Skills</a></li>
+    <li><a href="#l5">5. Projects</a></li>
+    <li><a href="#l6">6. Коннекторы</a></li>
+    <li><a href="#l7">7. Cowork</a></li>
+    <li><a href="#l8">8. GitHub</a></li>
+    <li><a href="#l9">9. MCP + Telegram</a></li>
+    <li><a href="#l10">10. Расписания</a></li>
+    <li><a href="#l11">11. Chrome/Compute</a></li>
+    <li><a href="#l12">12. Безопасность</a></li>
+    <li><a href="#l13">13. Claude Code Mac</a></li>
+    <li><a href="#l14">14. Claude Code Win</a></li>
+    <li><a href="#l15">15. Skills для Code</a></li>
+    <li><a href="#l16">16. Контент</a></li>
+  </ul>
+</nav>
+
+<!-- СОДЕРЖАНИЕ -->
+<div class="toc-section">
+  <h2>Содержание курса</h2>
+  <div class="toc-grid">
+    <a href="#l1" class="toc-item"><span class="toc-num">1</span><span class="toc-text">Что такое Claude и зачем он нужен</span></a>
+    <a href="#l2" class="toc-item"><span class="toc-num">2</span><span class="toc-text">Регистрация Claude из России / Казахстана</span></a>
+    <a href="#l3" class="toc-item"><span class="toc-num">3</span><span class="toc-text">Интерфейс и базовые настройки</span></a>
+    <a href="#l4" class="toc-item"><span class="toc-num">4</span><span class="toc-text">Автоматизация рутины через Skills</span></a>
+    <a href="#l5" class="toc-item"><span class="toc-num">5</span><span class="toc-text">Работа без потери контекста — Projects</span></a>
+    <a href="#l6" class="toc-item"><span class="toc-num">6</span><span class="toc-text">Вся работа в одном окне — Коннекторы</span></a>
+    <a href="#l7" class="toc-item"><span class="toc-num">7</span><span class="toc-text">Claude работает за вас — Cowork</span></a>
+    <a href="#l8" class="toc-item"><span class="toc-num">8</span><span class="toc-text">Библиотека готовых программ — GitHub</span></a>
+    <a href="#l9" class="toc-item"><span class="toc-num">9</span><span class="toc-text">Подключение сервисов и Telegram-бот</span></a>
+    <a href="#l10" class="toc-item"><span class="toc-num">10</span><span class="toc-text">Claude по расписанию — Scheduled</span></a>
+    <a href="#l11" class="toc-item"><span class="toc-num">11</span><span class="toc-text">Claude in Chrome и Compute Use</span></a>
+    <a href="#l12" class="toc-item"><span class="toc-num">12</span><span class="toc-text">Безопасность — 10 правил</span></a>
+    <a href="#l13" class="toc-item"><span class="toc-num">13</span><span class="toc-text">Установка Claude Code на Mac</span></a>
+    <a href="#l14" class="toc-item"><span class="toc-num">14</span><span class="toc-text">Установка Claude Code на Windows</span></a>
+    <a href="#l15" class="toc-item"><span class="toc-num">15</span><span class="toc-text">Учим Claude вашему делу</span></a>
+    <a href="#l16" class="toc-item"><span class="toc-num">16</span><span class="toc-text">Бесконечные возможности для контента</span></a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════ УРОК 1 ═══════════════════════ -->
+<section class="lesson" id="l1">
+  <div class="lesson-header">
+    <div class="lesson-number">01</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Введение</span>
+      <h2 class="lesson-title">Что такое Claude и зачем он нужен</h2>
+    </div>
+  </div>
+
+  <p class="lead">В мире десятки нейросетей. Этот курс — про одну. Про Claude. Мы не изучаем «AI вообще» — мы изучаем мышление: умение правильно ставить задачи, чтобы Claude эффективно работал на вас.</p>
+
+  <h3>Проблема: хаос между сервисами</h3>
+  <p>Когда человек начинает работать с ИИ, обычно происходит вот что: он подписывается на ChatGPT для текстов, на Midjourney для картинок, держит закладки на Perplexity. Между ними он бегает, копирует, переносит контекст.</p>
+  <p>Хочешь сделать карусель — пиши текст в одном, генерируй картинки в другом. Хочешь сделать видео — расшифровка в одном, монтаж в другом, обложка в третьем, описание в четвёртом.</p>
+
+  <h3>Решение: Claude работает иначе</h3>
+  <p>Через Claude вы можете подключить другие сервисы и нейросети — и он сам решает, кого позвать под задачу. Нужна картинка — Claude сам обратится к специализированной модели, сам соберёт промт, сам получит результат. Нужен звук — обратится к Suno. Нужно загрузить видео на YouTube — загрузит.</p>
+  <p>Один интерфейс, одно окно. Внутри окна — весь AI-мир, плюс ваш компьютер, плюс ваши соцсети и приложения.</p>
+
+  <div class="idea-box">
+    <div class="label">Ключевая идея</div>
+    <p>Claude становится узлом, через который вы управляете всем остальным. Один раз настроили — дальше работа идёт в режиме одного окна.</p>
+  </div>
+
+  <h3>Реальный сценарий: полдня → 15 минут</h3>
+  <p>Пример: вы провели клиентскую консультацию в Zoom. Раньше это был час записи, который либо лежал мёртвым грузом, либо вы вручную что-то делали с ним потом.</p>
+  <p>Сейчас тот же сценарий через Claude: вы говорите задачу одной фразой — «Я провёл встречу с клиентом в Zoom, сделай всё как надо». Claude сам скачивает запись, делает полную транскрибацию, пишет тайминги, описание, заголовок, генерирует обложку в визуальном стиле вашей программы, загружает на YouTube, собирает конспект встречи с задачами.</p>
+  <p>То, на что раньше уходило полдня, — теперь 15 минут вашего внимания.</p>
+
+  <h3>Почему именно Claude</h3>
+  <ul class="plain">
+    <li><strong>Большое контекстное окно</strong> — Claude помнит 200 тысяч токенов в одном чате (~150 страниц текста или транскрипт трёхчасовой записи).</li>
+    <li><strong>Качество русского языка</strong> — меньше AI-канцелярита, меньше плоских формулировок.</li>
+    <li><strong>Творческая гибкость</strong> — Claude часто додумывает за вас, докручивает идею, предлагает что-то, о чём вы не спросили.</li>
+    <li><strong>Гибкая настройка</strong> — Skills позволяют научить модель работать в вашей манере.</li>
+  </ul>
+
+  <div class="highlight">
+    <strong>Честно о границах.</strong> Claude не напишет крутой рилс на миллионы просмотров. Работа со смыслами и хороший вкус — это то, что остаётся на вашей стороне. ИИ масштабирует ваше видение, не заменяет его.
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 2 ═══════════════════════ -->
+<section class="lesson" id="l2">
+  <div class="lesson-header">
+    <div class="lesson-number">02</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Технический старт</span>
+      <h2 class="lesson-title">Регистрация Claude из России и Казахстана</h2>
+    </div>
+  </div>
+
+  <p class="lead">6 шагов · ~40 минут · 9 правил безопасности. Anthropic официально не работает с российскими IP и не принимает российские карты — это не «зашёл и сделал». Но всё решаемо.</p>
+
+  <h3>Карта шагов</h3>
+  <ol class="steps">
+    <li><strong>Закрыть утечку IPv6</strong> — запасной канал интернета может выдать ваш реальный IP, даже с включённым VPN. Делается один раз через настройки сети.</li>
+    <li><strong>Поставить VPN</strong> — выбрать страну (США, Великобритания, Германия, Нидерланды) и придерживаться её навсегда.</li>
+    <li><strong>Подготовить Gmail</strong> — почта на mail.ru, yandex.ru или rambler.ru не подойдёт. Нужен Gmail без российского телефона в настройках.</li>
+    <li><strong>Зарегистрироваться</strong> — через Google-аккаунт или с виртуальным номером (~50 ₽) если Claude запросит подтверждение.</li>
+    <li><strong>Оплатить Pro (если нужно)</strong> — 6 способов: своя зарубежная карта, карта знакомого, виртуальная карта Wanttopay, Apple/Google Gift Cards, российский посредник (Oplatym, OplataGPT, Zabugorpay).</li>
+    <li><strong>Финальная шпаргалка</strong> — правила, которые нужно соблюдать при каждом входе.</li>
+  </ol>
+
+  <div class="idea-box">
+    <div class="label">Главное правило</div>
+    <p>Один аккаунт = одна страна VPN. Навсегда. Выбрали США — заходите только через США. Смена страны — причина бана №1.</p>
+  </div>
+
+  <h3>VPN: три варианта</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🆓</div>
+      <h5>Browsec</h5>
+      <p>Бесплатно. Только для Chrome. Подходит попробовать один раз — для регулярной работы ненадёжен.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h5>NurVPN (рекомендация)</h5>
+      <p>~300–600 ₽/мес. Через Telegram-бот. Надёжный вариант для ежедневной работы.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h5>Mullvad / ExpressVPN</h5>
+      <p>Международные платные VPN. Те же деньги, работают стабильно.</p>
+    </div>
+  </div>
+
+  <h3>Финальная шпаргалка (что делать каждый раз)</h3>
+  <ul class="plain">
+    <li>Каждый раз перед заходом в Claude — включаем VPN той же страны. Закрываем Claude — потом выключаем VPN.</li>
+    <li>Работаем через десктоп-приложение: <code>claude.ai/download</code>. Если в браузере — только Chrome или Edge, только в режиме инкогнито.</li>
+    <li>Раз в неделю заходим на <code>ipleak.net</code> и проверяем, что российский IP не виден.</li>
+    <li>Не добавлять российский телефон или адрес в настройки аккаунта.</li>
+    <li>Не заходить с разных устройств через разные VPN.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════ УРОК 3 ═══════════════════════ -->
+<section class="lesson" id="l3">
+  <div class="lesson-header">
+    <div class="lesson-number">03</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Настройка</span>
+      <h2 class="lesson-title">Интерфейс Claude и базовые настройки</h2>
+    </div>
+  </div>
+
+  <p class="lead">6 шагов · 30 минут · 5 настроек. Claude из коробки не знает, кто вы. Этот урок — про то, как за 30 минут превратить универсальный инструмент в персонального помощника.</p>
+
+  <h3>Четыре продукта Claude</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <h5>Chat</h5>
+      <p>Основной чат. 90% работы. Тексты, разбор PDF, посты, конспекты.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🖥</div>
+      <h5>Cowork</h5>
+      <p>Claude с доступом к папке на компьютере. Работа с файлами, автоматизация.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h5>Design</h5>
+      <p>Лендинги, презентации, баннеры. Открывается на <code>claude.ai/design</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h5>Code</h5>
+      <p>Создание программ, ботов, автоматизаций. Только в десктопе.</p>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>Важно:</strong> Cowork и Code работают только в десктопном приложении. В браузере их нет.
+  </div>
+
+  <h3>Три модели — когда какую</h3>
+  <ul class="plain">
+    <li><strong>Sonnet — основная (90% задач).</strong> Баланс скорости и качества. Посты, рассылки, конспекты, ответы. Модель по умолчанию.</li>
+    <li><strong>Opus — самая умная.</strong> Включать на сложных задачах: стратегия, анализ больших данных, проектирование воронки. Расходует лимит в несколько раз быстрее.</li>
+    <li><strong>Haiku — самая быстрая.</strong> Лёгкие задачи: перевод фразы, быстрый ответ. Расходует лимит меньше всех.</li>
+  </ul>
+
+  <div class="highlight">
+    Включите <strong>Adaptive thinking</strong> — Claude сам определяет сложность запроса и выбирает нужный режим. Настройка в меню выбора моделей.
+  </div>
+
+  <h3>Пять ключевых настроек</h3>
+  <ol class="steps">
+    <li><strong>User Preferences</strong> (Settings → Profile) — кто вы, как с вами говорить, стоп-слова. Главная настройка. Заполняется один раз на 400–600 слов.</li>
+    <li><strong>Memory</strong> (Settings → Capabilities) — включить оба переключателя: «Search and reference chats» и «Generate memory from chat history».</li>
+    <li><strong>Artifacts</strong> (Capabilities → Visuals) — включить все три: Artifacts, AI-powered artifacts, Inline visualizations.</li>
+    <li><strong>Web Search</strong> — в чате через кнопку «+» → Web search. Без него Claude отвечает из данных прошлого года.</li>
+    <li><strong>Голосовой ввод</strong> — Wispr Flow ($12/мес) или бесплатный VoiceInk. Диктовать промт в 3 раза быстрее, чем набирать.</li>
+  </ol>
+
+  <h3>User Preferences: из чего состоит профиль</h3>
+  <ul class="plain">
+    <li>Кто я — имя, метод, опыт, аудитория, площадки, главный продукт.</li>
+    <li>Как писать — обращение, тон, длина ответов.</li>
+    <li>Стоп-фразы — банальности профессии, которых нет в текстах.</li>
+    <li>Что делать — типовые задачи, для которых вы обращаетесь к Claude.</li>
+    <li>Что нельзя — этические границы.</li>
+    <li>Анти-AI-штампы — редакторские правила против усреднённого стиля.</li>
+  </ul>
+
+  <div class="task-box">
+    <div class="task-label">Домашнее задание</div>
+    <h4>Заполните User Preferences</h4>
+    <ul class="checklist">
+      <li>Десктоп-приложение установлено и открывается</li>
+      <li>Включён Adaptive thinking</li>
+      <li>User Preferences заполнены: кто я, как разговаривать, что не использовать</li>
+      <li>Включена Memory (оба переключателя)</li>
+      <li>В Capabilities включены Artifacts и Web Search</li>
+      <li>Настроен голосовой ввод или принято решение обойтись без него</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 4 ═══════════════════════ -->
+<section class="lesson" id="l4">
+  <div class="lesson-header">
+    <div class="lesson-number">04</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Автоматизация</span>
+      <h2 class="lesson-title">Автоматизация рутины через Skills</h2>
+    </div>
+  </div>
+
+  <p class="lead">Skill — это инструкция, которую вы один раз пишете для Claude, и он выполняет её каждый раз, когда задача подходит. Любая повторяющаяся задача может стать skill.</p>
+
+  <div class="idea-box">
+    <div class="label">Представьте</div>
+    <p>Вы провели Zoom-разбор с клиентом и пошли пить чай, а в это время Claude берёт запись, расшифровывает, отбирает три сильные мысли, превращает в пост в вашем голосе, собирает сценарий reel, делает конспект, загружает на YouTube, отправляет клиентке в Telegram. Вам остаётся одно — провести разбор.</p>
+  </div>
+
+  <h3>Почему у людей не получается</h3>
+  <p>Большинство идёт простым путём: открыл чат, написал, получил ответ. Каждая задача — с нуля. Те, кто опытнее, собирают промты — но каждый новый чат требует вставлять их заново. Самые сообразительные работают в одном длинном чате — но он начинает «тупеть»: контекст разрастается, ответы становятся хуже.</p>
+  <p>Все три способа — про одно: каждая типовая задача требует усилий заново. Чтобы вытащить себя из этой ловушки — придумали skills.</p>
+
+  <h3>Шесть примеров skills для практика</h3>
+  <ul class="plain">
+    <li>Писать посты в вашем стиле</li>
+    <li>Делать карусели (структура слайдов, тексты, обложка, финал с CTA)</li>
+    <li>Собирать информацию о конкуренте</li>
+    <li>Писать заголовки для YouTube-роликов</li>
+    <li>SEO-оптимизация YouTube-роликов</li>
+    <li>Анализ Zoom-созвона — задачи, договорённости, идеи для контента</li>
+  </ul>
+
+  <h3>Как установить skill</h3>
+  <ol class="steps">
+    <li>Скачайте файл .skill</li>
+    <li>Откройте Claude (десктоп). В левой панели — Customize → Skills</li>
+    <li>Нажмите «+» → Create skill → Upload a skill</li>
+    <li>Выберите файл. Claude распакует и добавит в список</li>
+  </ol>
+
+  <h3>Как вызвать skill — два способа</h3>
+  <ul class="plain">
+    <li><strong>Через слеш:</strong> напечатайте <code>/</code> — появится список ваших skills.</li>
+    <li><strong>Через кнопку «+»:</strong> под полем ввода → Skills → выберите нужный.</li>
+  </ul>
+
+  <h3>Контент-конвейер: шесть skills</h3>
+  <p>Один «главный маркетолог» и пять специалистов, которые превращают запись вашего созвона в готовые публикации:</p>
+  <ul class="plain">
+    <li><code>/content</code> — главный маркетолог, оркестрирует всех</li>
+    <li><code>/reels</code> — сценарист коротких видео</li>
+    <li><code>/short-post</code> — копирайтер коротких постов</li>
+    <li><code>/long-post</code> — автор длинных постов</li>
+    <li><code>/carousel</code> — создание и дизайн каруселей</li>
+    <li><code>/article</code> — редактор статей</li>
+  </ul>
+
+  <div class="highlight">
+    <strong>Skill умеет ровно то, что умеете вы.</strong> AI не уравнивает игроков — он усиливает то, что уже есть. Невозможно делегировать AI то, в чём не разбираетесь сами.
+  </div>
+
+  <h3>Докрутка чужих skills через /skill-creator</h3>
+  <p>Вызовите <code>/skill-creator</code> и опишите задачу обычными словами. Примеры запросов:</p>
+  <div class="prompt-label">Сменить формат выгрузки</div>
+  <div class="prompt-block">/skill-creator хочу изменить мой skill client-session-analysis.
+Сделай чтобы конспект сохранялся в .docx — клиент работает в Word.</div>
+  <div class="prompt-label">Изменить дизайн под бренд</div>
+  <div class="prompt-block">/skill-creator хочу изменить мой skill client-session-analysis.
+Перерисуй дизайн конспекта в цветах моего бренда — прикрепляю скрин сайта.</div>
+
+  <div class="task-box">
+    <div class="task-label">Задание</div>
+    <ul class="checklist">
+      <li>Установить skill для разбора Zoom-встреч</li>
+      <li>Взять расшифровку любой встречи и прогнать через skill</li>
+      <li>Установить хотя бы один skill из контент-конвейера</li>
+      <li>Опубликовать одну единицу контента, собранную через skill</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 5 ═══════════════════════ -->
+<section class="lesson" id="l5">
+  <div class="lesson-header">
+    <div class="lesson-number">05</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Организация работы</span>
+      <h2 class="lesson-title">Как перестать терять контекст — Projects</h2>
+    </div>
+  </div>
+
+  <p class="lead">Проект — это рабочее пространство под одну конкретную задачу или продукт. Не «контент вообще» — а именно этот курс, этот запуск, этот аватар клиентов.</p>
+
+  <div class="idea-box">
+    <div class="label">Главная идея</div>
+    <p>Проект — изолированное рабочее пространство в Claude, которое помнит ваш контекст между чатами. Один раз положили туда материалы — Claude применяет их в каждом чате внутри проекта.</p>
+  </div>
+
+  <h3>Skill vs Project — в чём разница</h3>
+  <div class="cards">
+    <div class="card">
+      <h5>Skill — что уметь</h5>
+      <p>Методичка «как делать» задачу. Внутри: инструкции, шаблоны, формат, тон голоса. Пример: «Анализ Zoom-созвона».</p>
+    </div>
+    <div class="card">
+      <h5>Project — где работать</h5>
+      <p>Папка «о чём задача». Внутри: брендбук, аватары, кейсы, референсы. Пример: «Мой курс».</p>
+    </div>
+  </div>
+
+  <h3>Идеи для первого проекта</h3>
+  <ul class="plain">
+    <li><strong>Под продукт</strong> — один курс или программа со всеми материалами: структура, методички, отзывы, лендинг.</li>
+    <li><strong>Под формат контента</strong> — рилсы, посты в Telegram. Внутри: лучшие работы, темы что сработали.</li>
+    <li><strong>Под клиентов</strong> — анкеты, заметки с сессий, типичные запросы. Быстро окупается.</li>
+    <li><strong>Под запуск</strong> — таймлайн прогрева, тексты воронки, оффер, скрипты эфиров.</li>
+  </ul>
+
+  <h3>Что класть в Files</h3>
+  <ul class="plain">
+    <li>Описание вашей аудитории с её собственными словами о проблеме</li>
+    <li>Расшифровки разборов и сессий (обезличенные)</li>
+    <li>Анкеты предзаписи — там ответы клиентов своими словами</li>
+    <li>Ваши посты Telegram-канала, тексты сайта и лендингов</li>
+    <li>Отзывы клиентов с вашим коротким выводом по каждому</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Важно:</strong> грузите не только сырьё, но и ваши выводы. Расшифровка + пометка «купил / ушёл думать / какие возражения» — это делает папку рабочим инструментом, а не просто хранилищем.
+  </div>
+
+  <h3>Четыре этапа создания проекта</h3>
+  <ol class="steps">
+    <li><strong>Идея</strong> — один узкий фокус. «Курс по тревоге для женщин 30–45» — хорошо. «Бизнес» — слишком широко.</li>
+    <li><strong>Файлы</strong> — 5–7 самых важных на старт. Проверить: «Перечисли все файлы, которые ты видишь, и кратко опиши каждый».</li>
+    <li><strong>Инструкция</strong> — роль Claude, как работать с файлами, какие задачи давать. Используйте промт-конструктор ниже.</li>
+    <li><strong>Калибровка</strong> — три тестовых вопроса, потом правки в инструкцию.</li>
+  </ol>
+
+  <div class="prompt-label">Промт для сборки инструкции проекта</div>
+  <div class="prompt-block">Я хочу, чтобы ты помог мне написать сильную Instructions для этого проекта.
+Сделай это в три фазы.
+
+ФАЗА 1 — Разберись в проекте. Прочитай все файлы в Files. 
+Расскажи в 5–7 строках: общая тема, какие материалы лежат, 
+какой стиль письма. Дождись моего подтверждения.
+
+ФАЗА 2 — Собери инструкцию через диалог. По каждому блоку:
+1. Роль — предложи 2–3 варианта кем ты работаешь в этом проекте
+2. Файлы — предложи правило работы с каждым типом материалов
+3. Помощь — 3–4 типичные задачи, формат ответов, табу
+
+ФАЗА 3 — Собери финальный текст по структуре Роль + Файлы + Помощь.
+Объём 1–2 экрана. Спроси: готов вставить или поправить?</div>
+
+  <div class="task-box">
+    <div class="task-label">Домашнее задание</div>
+    <ul class="checklist">
+      <li>Выбрать идею под первый проект</li>
+      <li>Создать проект (Projects → New project)</li>
+      <li>Загрузить 3–5 файлов</li>
+      <li>Написать инструкцию с помощью промта выше</li>
+      <li>Прокалибровать тремя вопросами</li>
+      <li>Поработать неделю, вернуться и дополнить инструкцию</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 6 ═══════════════════════ -->
+<section class="lesson" id="l6">
+  <div class="lesson-header">
+    <div class="lesson-number">06</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Интеграции</span>
+      <h2 class="lesson-title">Вся работа в одном окне — Коннекторы</h2>
+    </div>
+  </div>
+
+  <p class="lead">Коннектор — это разрешение Claude войти в ваш сервис. Один раз дали разрешение к почте — Claude читает письма в каждом следующем чате. Дали к календарю — знает расписание.</p>
+
+  <h3>Что можно делать после подключения</h3>
+  <ul class="plain">
+    <li>«Собери предложение для Натальи на основе нашего разговора и отправь ей в Telegram»</li>
+    <li>«Найди свободный час на следующей неделе, поставь созвон с Ириной в календарь»</li>
+    <li>«Расшифруй вчерашний созвон с Анной. Оформи конспект и отправь ей»</li>
+    <li>«Прочитай вчерашние сообщения от потенциальных клиенток — кто больше всего готов покупать?»</li>
+  </ul>
+
+  <h3>Как подключить (одинаково для всех)</h3>
+  <ol class="steps">
+    <li>Откройте Claude → Customize → Connectors</li>
+    <li>Найдите нужный сервис или нажмите «+» → Browse connectors → полный каталог</li>
+    <li>Нажмите на карточку → авторизация. Войдите в аккаунт</li>
+    <li>Выберите минимальные права (только что нужно для задачи)</li>
+    <li>Готово — сервис доступен во всех чатах</li>
+  </ol>
+
+  <h3>Что подключить в первую очередь</h3>
+  <ul class="plain">
+    <li><strong>Gmail</strong> — саммари переписки, поиск писем без ответа, черновики в вашем стиле. Давать только на чтение.</li>
+    <li><strong>Google Drive</strong> — находит договоры, методички, отчёты. Подключать только нужную папку, не весь диск.</li>
+    <li><strong>Google Calendar</strong> — знает расписание, ставит встречи, проверяет кто перенёс.</li>
+    <li><strong>Notion</strong> — база знаний, карточки клиентов, методички. Можно добавлять и обновлять записи.</li>
+    <li><strong>Zoom for Claude</strong> — расшифровка, конспект, задачи после каждого созвона. Меняет работу сильнее всех остальных.</li>
+  </ul>
+
+  <h3>Пять правил безопасности</h3>
+  <ul class="plain">
+    <li>Давать минимальные права — только то, что реально нужно.</li>
+    <li>Подключать только из официального каталога Claude, не со сторонних сайтов.</li>
+    <li>Для деликатных задач — режим Incognito (иконка привидения в правом углу).</li>
+    <li>Не загружать чужие данные без разрешения клиента.</li>
+    <li>Ревизия раз в месяц: отключить то, что не используется 30 дней.</li>
+  </ul>
+
+  <div class="task-box">
+    <div class="task-label">Задание на сегодня</div>
+    <ul class="checklist">
+      <li>Подключить хотя бы один коннектор из списка выше</li>
+      <li>Дать минимальные права при подключении</li>
+      <li>Протестировать простым запросом: «покажи встречи на следующей неделе» или «найди файл X»</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 7 ═══════════════════════ -->
+<section class="lesson" id="l7">
+  <div class="lesson-header">
+    <div class="lesson-number">07</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 1</span>
+      <h2 class="lesson-title">Claude работает за вас — Cowork</h2>
+    </div>
+  </div>
+
+  <div class="series-nav">
+    <div class="snav-label">Серия из шести частей</div>
+    <ul>
+      <li class="current">1 — Cowork ← вы здесь</li>
+      <li>2 — GitHub</li>
+      <li>3 — MCP + Telegram-бот</li>
+      <li>4 — Расписания</li>
+      <li>5 — Claude in Chrome и Compute Use</li>
+      <li>6 — Безопасность</li>
+    </ul>
+  </div>
+
+  <p class="lead">Всё что было до этого — примерно 1% от того, что вообще можно делать с Claude. Дальше начинается другое: Claude не отвечает на команды, а сам выполняет задачи на вашем компьютере.</p>
+
+  <div class="idea-box">
+    <div class="label">Четыре инструмента следующего уровня</div>
+    <p><strong>Cowork</strong> — работает с файлами на компьютере. <strong>GitHub</strong> — библиотека готовых программ. <strong>MCP</strong> — подключает любые сервисы. <strong>Compute Use</strong> — видит ваш экран и ходит по сайтам как живой пользователь.</p>
+  </div>
+
+  <h3>Что внутри Cowork</h3>
+  <p>Переключитесь в Cowork (вкладка сверху в десктопном приложении). В левой панели — разделы:</p>
+  <ul class="plain">
+    <li><strong>New task</strong> — новая задача с привязкой папки</li>
+    <li><strong>Projects</strong> — папки с контекстом</li>
+    <li><strong>Scheduled</strong> — задачи по расписанию</li>
+    <li><strong>Live artifacts</strong> — интерактивные результаты</li>
+    <li><strong>Dispatch (Beta)</strong> — управление с телефона</li>
+  </ul>
+
+  <h3>Как подключить папку</h3>
+  <ol class="steps">
+    <li>Нажмите New task → Work in a project под полем ввода</li>
+    <li>Выберите папку или создайте новую (Downloads, Documents, папка проекта)</li>
+    <li>Claude видит только эту папку — это безопасно</li>
+  </ol>
+
+  <h3>Что делать, когда папка подключена</h3>
+  <div class="prompt-label">Примеры команд</div>
+  <div class="prompt-block">Открой мою папку Downloads. Найди все договоры 
+(даже те что названы NDA, agreement или contract) 
+и собери в одну новую папку «Контракты»
+
+В папке «Курс» собери все отзывы клиенток за год 
+в один документ, сгруппируй по темам
+
+В папке «Клиентка Анна» — все её материалы за полгода.
+Сделай саммари прогресса к нашему следующему созвону</div>
+
+  <h3>Разрешения: что давать, что нет</h3>
+  <ul class="plain">
+    <li>✅ Прочитать файл, открыть приложение — разрешайте</li>
+    <li>✅ Скачать программу с проверенного источника — можно</li>
+    <li>⚠️ Установить программу — проверьте откуда. Попросите Claude проверить рейтинг</li>
+    <li>❌ Удалить файлы — сначала «покажи что собираешься удалить», потом разрешайте</li>
+    <li>❌ Доступ к банковским документам / медкартам клиентов — только если задача требует</li>
+  </ul>
+
+  <h3>Global Instruction для Cowork</h3>
+  <p>Settings → Cowork → Global Instruction — правила только для режима Cowork. Примеры:</p>
+  <div class="prompt-block">Перед удалением файлов — сначала покажи список 
+и жди моего подтверждения.
+
+При работе с заметками клиентов — имена заменяй на инициалы.
+
+В каждой задаче — сначала кратко скажи что планируешь делать 
+и дождись моего «ок».</div>
+
+  <h3>Когда Cowork НЕ нужен</h3>
+  <ul class="plain">
+    <li>Короткий запрос по тексту — идите в Chat</li>
+    <li>Мозгоштурм, концепции — Chat быстрее и дешевле</li>
+    <li>Анализ одного файла — прикрепите файл прямо в Chat</li>
+    <li>Чувствительные данные — Chat в режиме Incognito</li>
+  </ul>
+
+  <div class="task-box">
+    <div class="task-label">Первая проверка — 5 минут</div>
+    <div class="prompt-block">Разбери что у меня в папке Downloads за последний месяц.
+Покажи какие категории файлов накопились (документы, картинки, 
+видео, архивы) и предложи как их упорядочить.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 8 ═══════════════════════ -->
+<section class="lesson" id="l8">
+  <div class="lesson-header">
+    <div class="lesson-number">08</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 2</span>
+      <h2 class="lesson-title">GitHub — библиотека готовых программ</h2>
+    </div>
+  </div>
+
+  <p class="lead">GitHub — крупнейшая библиотека готовых компьютерных программ. Любая задача, которую кто-то уже решал — там есть. Программировать не нужно: Claude сам найдёт, скачает и объяснит.</p>
+
+  <h3>Зачем эксперту GitHub</h3>
+  <ul class="plain">
+    <li>«Найди готовое решение для автоматической генерации субтитров к видео»</li>
+    <li>«Найди инструмент для расшифровки аудио в текст»</li>
+    <li>«Найди лучшие решения для создания продающих лендингов»</li>
+    <li>«Найди инструмент для нарезки длинных видео»</li>
+  </ul>
+
+  <h3>Как подключить GitHub</h3>
+  <ol class="steps">
+    <li>Customize → Connectors → найти GitHub Integration</li>
+    <li>Нажать на карточку → авторизация. Если нет аккаунта — зарегистрируйтесь (бесплатно, 1 минута)</li>
+    <li>При авторизации выбрать только <strong>публичные репозитории</strong> — не давать доступ к приватным</li>
+    <li>Готово — можно давать команды</li>
+  </ol>
+
+  <div class="warning">
+    <strong>Важно:</strong> чтобы Claude скачал программу на компьютер (а не просто показал ссылку) — нужен режим Cowork или Code. В обычном Chat он только покажет инструкцию.
+  </div>
+
+  <div class="task-box">
+    <div class="task-label">Пример запроса</div>
+    <div class="prompt-block">Найди на GitHub лучшее бесплатное решение для скачивания 
+видео с YouTube и Instagram*. Возьми топ по звёздам 
+и активности за последний год. Проверь нет ли там троянов. 
+Скачай и установи мне на компьютер, объясни простыми словами 
+как пользоваться — чтобы я могла дать ссылку на ролик 
+и получить файл у себя на диске.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 9 ═══════════════════════ -->
+<section class="lesson" id="l9">
+  <div class="lesson-header">
+    <div class="lesson-number">09</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 3</span>
+      <h2 class="lesson-title">MCP — подключаем любые сервисы и Telegram-бот</h2>
+    </div>
+  </div>
+
+  <p class="lead">MCP — это способ подключить к Claude сервис, которого нет в каталоге. Через него Claude учится работать с Telegram, AI-видео, AI-голосом, вашей CRM.</p>
+
+  <h3>Что подключается через MCP</h3>
+  <ul class="plain">
+    <li><strong>AI-видео</strong> — Higgsfield, Runway (кинематографичный B-roll, рекламные ролики)</li>
+    <li><strong>AI-голос</strong> — ElevenLabs (озвучка вашим голосом), Suno (музыка)</li>
+    <li><strong>AI-изображения</strong> — Nano Banana, GPT Image 2, Midjourney</li>
+    <li><strong>YouTube</strong> — загрузка роликов, генерация заголовков, транскрипты</li>
+    <li><strong>Telegram</strong> — свой бот, сообщения по расписанию</li>
+    <li><strong>Lovable</strong> — создание сайтов и лендингов</li>
+    <li><strong>CRM или платформа обучения</strong> — если есть API</li>
+  </ul>
+
+  <div class="idea-box">
+    <div class="label">Принцип работы</div>
+    <p>Откройте Cowork и скажите: «подключи мне ElevenLabs». Claude сам ищет инструкцию на сайте сервиса и ставит всё нужное. От вас — только зарегистрироваться в сервисе и ввести логин, когда Claude попросит.</p>
+  </div>
+
+  <h3>Telegram-бот: понять архитектуру</h3>
+  <div class="cards">
+    <div class="card">
+      <h5>Что умеет бот</h5>
+      <p>Односторонний канал от Claude к вам. Claude пишет вам в Telegram по вашей просьбе или по расписанию.</p>
+    </div>
+    <div class="card">
+      <h5>Что не умеет</h5>
+      <p>Принимать ваши сообщения и отвечать — это другая, более сложная архитектура.</p>
+    </div>
+    <div class="card">
+      <h5>Условие работы</h5>
+      <p>Бот работает только пока запущен Claude Desktop. Закрыли приложение — задачи не выполняются.</p>
+    </div>
+  </div>
+
+  <h3>Как создать Telegram-бот: промт</h3>
+  <p>Откройте Claude в режиме Cowork и отправьте промт ниже. Claude проведёт по всем шагам сам — вам нужно только зайти в @BotFather и вписать токен в файл.</p>
+
+  <div class="prompt-label">Готовый промт (скопируйте целиком)</div>
+  <div class="prompt-block">Хочу создать своего Telegram-бота только для одной задачи —
+чтобы ты (Claude) мог отправлять мне сообщения в Telegram.
+Бот = односторонний канал от тебя ко мне. Я не программист.
+Объясняй простыми словами, после каждого шага жди «готово».
+В .env должен быть только TELEGRAM_BOT_TOKEN. 
+ANTHROPIC_API_KEY не использовать ни при каких условиях.
+Файлы храни в текущей рабочей папке Cowork.
+После сборки положи README.txt с инструкцией.
+Помоги создать бота через @BotFather в Telegram.
+Когда BotFather выдаст токен — НЕ проси прислать его в чат.
+Создай файл .env, открой в Блокноте, я сама впишу токен.</div>
+
+  <h3>Порядок действий</h3>
+  <ol class="steps">
+    <li>Отправьте промт в Cowork</li>
+    <li>Найдите @BotFather в Telegram (синяя галочка). Отправьте /newbot, придумайте имя и username (заканчивается на _bot)</li>
+    <li>Скопируйте токен из BotFather. НЕ отправляйте его в чат с Claude</li>
+    <li>Claude создаст файл .env — откройте в Блокноте и впишите токен вручную</li>
+    <li>Напишите Claude «токен вписан» — он запустит сервер</li>
+    <li>Проверка: попросите Claude «отправь тестовое сообщение в бот»</li>
+  </ol>
+
+  <div class="warning">
+    <strong>Если Claude спросил ANTHROPIC_API_KEY:</strong> скажите ему «Переделай через MCP-протокол, авторизация через мою Pro-подписку, ANTHROPIC_API_KEY не использовать».
+  </div>
+
+  <div class="task-box">
+    <div class="task-label">Задание</div>
+    <ul class="checklist">
+      <li>Открыть Cowork, отправить промт</li>
+      <li>Создать бота через @BotFather</li>
+      <li>Вписать токен в .env (не в чат)</li>
+      <li>Проверить: тестовое сообщение пришло в Telegram</li>
+      <li>Бонус: добавить бота администратором в свой канал</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 10 ═══════════════════════ -->
+<section class="lesson" id="l10">
+  <div class="lesson-header">
+    <div class="lesson-number">10</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 4</span>
+      <h2 class="lesson-title">Расписания — Claude работает по будильнику</h2>
+    </div>
+  </div>
+
+  <p class="lead">Вы один раз описываете задачу — Claude выполняет её автоматически каждое утро, каждый понедельник, каждое первое число месяца. Без вашего участия.</p>
+
+  <h3>Где настроить</h3>
+  <p>Левая панель Cowork → <strong>Scheduled</strong> → кнопка <strong>+ New task</strong> в правом верхнем углу. Или в любом существующем чате наберите <code>/schedule</code>.</p>
+
+  <h3>Пример: дайджест новостей в Google-таблицу</h3>
+  <ol class="steps">
+    <li><strong>Промт:</strong> скопируйте готовый промт ниже</li>
+    <li><strong>Заполните модалку:</strong> Name (короткое имя), Description, большое поле — сам промт</li>
+    <li><strong>Frequency:</strong> Daily в 09:00</li>
+    <li><strong>Сохраните</strong> — через 2–3 дня таблица наполнится</li>
+  </ol>
+
+  <div class="prompt-label">Готовый промт: AI-дайджест</div>
+  <div class="prompt-block">Каждый день в 9:00 заходи на habr.ru и vc.ru, 
+находи самые интересные новости по искусственному интеллекту 
+за предыдущие 24 часа — те, что набрали больше всего лайков. 
+По 3 новости с каждого сайта. Заноси в таблицу на моём 
+Google-диске: дата, заголовок, коротко о чём, ссылка.</div>
+
+  <h3>Ещё три готовых промта</h3>
+
+  <div class="prompt-label">Утренняя сводка из Calendar</div>
+  <div class="prompt-block">Каждое утро в 8:00 собирай мне сводку: задачи из Calendar 
+на сегодня. Делай короткое сообщение (максимум 10 строк) 
+и присылай в мой Telegram-бот. Если задач нет — пиши 
+«всё чисто», не выдумывай.</div>
+
+  <div class="prompt-label">Рерайт постов конкурентов</div>
+  <div class="prompt-block">Каждое утро в 9:00 заходи на аккаунты моих 5 главных 
+конкурентов в Instagram*, собирай все новые посты и рилсы 
+за сутки. Делай рерайт самого популярного в моём стиле 
+и присылай в Telegram-бот черновик — я посмотрю и опубликую.</div>
+
+  <div class="prompt-label">Конспект Zoom-созвона раз в час</div>
+  <div class="prompt-block">Каждый час проверяй мою папку с Zoom-записями. 
+Если появился новый созвон с прошлой проверки — 
+забирай транскрипт, делай конспект (тезисы + договорённости 
++ следующие шаги) и присылай в Telegram-бот.</div>
+
+  <div class="warning">
+    <strong>Обязательно:</strong> включите переключатель <strong>Keep awake</strong> в правом верхнем углу раздела Scheduled. Без него компьютер уснёт и задача не выполнится.
+  </div>
+
+  <div class="task-box">
+    <div class="task-label">Задание</div>
+    <ul class="checklist">
+      <li>Открыть Scheduled → New task</li>
+      <li>Создать утреннюю сводку из Calendar, присылающую в Telegram</li>
+      <li>Включить Keep awake</li>
+      <li>Завтра утром проверить — пришло ли сообщение</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 11 ═══════════════════════ -->
+<section class="lesson" id="l11">
+  <div class="lesson-header">
+    <div class="lesson-number">11</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 5</span>
+      <h2 class="lesson-title">Claude in Chrome и Compute Use</h2>
+    </div>
+  </div>
+
+  <p class="lead">Задачи для которых нет ни готового коннектора, ни MCP — анализ вашего Telegram-канала, YouTube конкурентов, работа в Photoshop с наставником. Здесь помогают Claude in Chrome и Compute Use.</p>
+
+  <h3>Claude in Chrome — в браузере</h3>
+  <p>Маленькая программа, которую вы ставите в Chrome. Claude появляется в боковой панели справа и умеет всё что умеете вы: открывать вкладки, читать страницы, нажимать на кнопки.</p>
+
+  <h4>Как включить</h4>
+  <ol class="steps">
+    <li>Claude Desktop → Settings → Connectors → найти Claude in Chrome</li>
+    <li>Включить переключатель → нажать Configure → поставить расширение из Chrome Web Store</li>
+    <li>Настроить разрешения: «только смотреть» — Always allow, «менять и вводить» — Ask</li>
+  </ol>
+
+  <h3>Два сценария использования</h3>
+  <div class="cards">
+    <div class="card">
+      <h5>Анализ своего Telegram-канала</h5>
+      <p>Claude заходит в web.telegram.org под вашим аккаунтом и читает всю историю. Находит 5 лучших постов, 5 провальных, выводит что писать чаще.</p>
+    </div>
+    <div class="card">
+      <h5>YouTube-конкуренты</h5>
+      <p>Заходит на канал конкурента, собирает топ-20 видео в таблицу: название, текст на обложке, просмотры, крючки в заголовках.</p>
+    </div>
+  </div>
+
+  <div class="prompt-label">Промт: анализ Telegram-канала</div>
+  <div class="prompt-block">Открой Telegram Web в Chrome (я уже вошла в свой аккаунт).
+Зайди в мой канал @имя_канала. Прочитай последние 50 постов.
+Покажи: 5 постов с самым большим откликом,
+5 постов с самым слабым откликом, главные темы,
+короткий вывод: что писать чаще, что меньше.</div>
+
+  <h3>Compute Use — весь компьютер</h3>
+  <p>Claude видит экран целиком и двигает мышкой. Работает с любой программой — Photoshop, Keynote, видеоредактор. Claude становится наставником: видит то же что вы, ведёт за руку.</p>
+
+  <h4>Как включить</h4>
+  <ol class="steps">
+    <li>Обновить Claude Desktop до последней версии (claude.com/download)</li>
+    <li>Settings → General → Desktop app → включить Computer use</li>
+  </ol>
+
+  <div class="warning">
+    <strong>Перед запуском Compute Use:</strong> закройте вкладки с банком, личной почтой, госуслугами. Claude видит весь экран.
+  </div>
+
+  <div class="task-box">
+    <div class="task-label">Задание</div>
+    <ul class="checklist">
+      <li>Включить Claude in Chrome в Connectors, поставить расширение</li>
+      <li>Настроить разрешения: смотреть — Always, менять — Ask</li>
+      <li>Войти в Telegram Web или YouTube руками</li>
+      <li>Скопировать один из промтов и проверить в работе</li>
+      <li>По желанию: включить Compute Use и попросить провести по любой программе</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 12 ═══════════════════════ -->
+<section class="lesson" id="l12">
+  <div class="lesson-header">
+    <div class="lesson-number">12</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Серия из 6 частей · Часть 6</span>
+      <h2 class="lesson-title">Безопасность — десять правил</h2>
+    </div>
+  </div>
+
+  <p class="lead">Чем больше Claude умеет, тем больше зон, где можно случайно разрешить лишнее. Десять привычек — это страховка. Прочитайте один раз и дальше пользуйтесь свободно.</p>
+
+  <h3>10 правил спокойной работы</h3>
+  <ol class="steps">
+    <li><strong>Скрытые инструкции на сайтах (prompt injection).</strong> Смотрите за Claude на незнакомых сайтах. Если внезапно начал делать то, о чём вы не просили — остановите.</li>
+    <li><strong>GitHub — только публичные репозитории.</strong> Перед установкой просите Claude проверить рейтинг, отзывы, дату обновления.</li>
+    <li><strong>Cowork — внимательно к удалению файлов.</strong> Сначала «покажи что собираешься удалить», потом разрешайте. Делайте резервные копии важных папок.</li>
+    <li><strong>Программы только из проверенных мест.</strong> App Store, Microsoft Store, популярный GitHub — можно. Незнакомый сайт — нельзя.</li>
+    <li><strong>Чувствительные папки — только по необходимости.</strong> Заведите отдельную папку «для Claude» и работайте только в ней.</li>
+    <li><strong>Claude in Chrome — ограниченный круг сайтов.</strong> Конкретные сервисы под задачу, не форумы и сомнительные страницы.</li>
+    <li><strong>Compute Use — закройте лишние вкладки.</strong> Банк, личная почта, госуслуги — закрыть до запуска задачи.</li>
+    <li><strong>Расписания — без чувствительных задач.</strong> Только безопасные задачи (сводки, дайджесты). Раз в неделю проверяйте что приходит.</li>
+    <li><strong>MCP — только с официальных сайтов.</strong> Не копировать настройки от незнакомых людей в Telegram-каналах.</li>
+    <li><strong>Пароли — никогда не в чат с Claude.</strong> Токены и API-ключи живут только в файле .env на вашем компьютере.</li>
+  </ol>
+
+  <div class="idea-box">
+    <div class="label">Главное правило поверх всех</div>
+    <p>Claude — мощный помощник, но не автопилот. Особенно в первые недели: читайте, что он собирается сделать, прежде чем разрешать. Удаление файлов, установка программ, Compute Use — всегда с проверкой.</p>
+  </div>
+
+  <div class="final-check">
+    <h4>✓ Что у вас теперь есть</h4>
+    <p>Claude работает с файлами на компьютере, скачивает готовые программы, подключается к нестандартным сервисам, шлёт сводки в Telegram по расписанию, помогает на любом сайте и становится наставником в любой программе. Это уже не чат — это рабочая система.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 13 ═══════════════════════ -->
+<section class="lesson" id="l13">
+  <div class="lesson-header">
+    <div class="lesson-number">13</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Установка · macOS</span>
+      <h2 class="lesson-title">Установка Claude Code на Mac</h2>
+    </div>
+  </div>
+
+  <p class="lead">Техническая часть урока. После установки начнётся самое интересное — работа с вашими реальными материалами. Но сначала нужно поставить инструмент.</p>
+
+  <div class="warning">
+    <strong>Для Windows — отдельная инструкция</strong> (урок 14). Не пытайтесь повторить эту инструкцию на Windows.
+  </div>
+
+  <h3>Что нужно подготовить</h3>
+  <ul class="plain">
+    <li>Mac любой (M1–M5 или Intel)</li>
+    <li>30–45 минут без срочных звонков</li>
+    <li>Подписка Claude Pro, Max, Team Premium или Enterprise</li>
+    <li>Пароль администратора Mac</li>
+  </ul>
+
+  <h3>Что установим и зачем</h3>
+  <div class="cards">
+    <div class="card">
+      <h5>Homebrew</h5>
+      <p>«Магазин программ» для Mac — через него ставим Node и Git одной командой.</p>
+    </div>
+    <div class="card">
+      <h5>Node.js</h5>
+      <p>«Двигатель» для Claude Code. Без него Claude Code не запустится.</p>
+    </div>
+    <div class="card">
+      <h5>Git</h5>
+      <p>Запоминает изменения в файлах. Если что-то испортите — можно вернуться.</p>
+    </div>
+    <div class="card">
+      <h5>Claude Code</h5>
+      <p>То ради чего мы здесь.</p>
+    </div>
+  </div>
+
+  <h3>Пошаговая установка</h3>
+
+  <h4>Шаг 1. Откройте Терминал</h4>
+  <p>⌘ + Пробел → напечатайте «терминал» → Enter. Откроется чёрное окно с <code>%</code> и мигающим курсором.</p>
+
+  <h4>Шаг 2. Установите Homebrew</h4>
+  <p>Сначала проверьте, не установлен ли уже:</p>
+  <div class="prompt-block">brew --version</div>
+  <p>Если выдало «command not found» — устанавливайте:</p>
+  <div class="prompt-block">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div>
+  <p>Потребует пароль — при вводе экран будет пустым, это нормально. После «Installation successful!» выполните команды из блока «Next steps».</p>
+
+  <h4>Шаг 3. Установите Node.js</h4>
+  <div class="prompt-block">brew install node</div>
+  <p>Проверка:</p>
+  <div class="prompt-block">node --version
+npm --version</div>
+
+  <h4>Шаг 4. Установите Git</h4>
+  <div class="prompt-block">brew install git
+git config --global user.name "Ваше Имя"
+git config --global user.email "ваш@email.ru"</div>
+
+  <h4>Шаг 5. Установите Claude Code</h4>
+  <div class="prompt-block">npm install -g @anthropic-ai/claude-code</div>
+  <p>Закройте Терминал (⌘+Q), откройте заново, проверьте:</p>
+  <div class="prompt-block">claude --version</div>
+
+  <h4>Шаг 6. Первый запуск</h4>
+  <div class="prompt-block">claude</div>
+  <p>Откроется браузер — войдите своим email и паролем от Claude.ai. После «Authentication successful» вернитесь в Терминал.</p>
+
+  <h4>Финальная проверка</h4>
+  <div class="prompt-block">brew --version
+node --version
+npm --version
+git --version
+claude --version</div>
+  <p>Все пять команд должны показать версии. Потом откройте десктоп-приложение Claude — появилась новая вкладка <strong>Code</strong>.</p>
+
+  <div class="task-box">
+    <div class="task-label">Чек-лист к следующему уроку</div>
+    <ul class="checklist">
+      <li>Весь комплект установлен, финальная проверка прошла</li>
+      <li>Запущен claude, вход в аккаунт через браузер</li>
+      <li>Во вкладке Code видите знакомый интерфейс</li>
+      <li>Создана первая сессия в Local-среде, выбрана папка</li>
+      <li>Поручили Claude создать CLAUDE.md по шаблону из урока</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <strong>Если застряли на любом шаге:</strong> откройте обычный Claude → Chat, отправьте промт: «Я устанавливаю Claude Code на Mac, я не программист. Помоги пошагово. Буду присылать скриншоты.»
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 14 ═══════════════════════ -->
+<section class="lesson" id="l14">
+  <div class="lesson-header">
+    <div class="lesson-number">14</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Установка · Windows</span>
+      <h2 class="lesson-title">Установка Claude Code на Windows</h2>
+    </div>
+  </div>
+
+  <p class="lead">У Windows одна особенность: Claude Code напрямую тут не работает. Нужна Linux-подобная среда — Git Bash. Она идёт в комплекте с Git, который мы всё равно ставим.</p>
+
+  <h3>Что нужно подготовить</h3>
+  <ul class="plain">
+    <li>Windows 10 или 11</li>
+    <li>30–45 минут</li>
+    <li>Подписка Claude Pro, Max, Team Premium или Enterprise</li>
+    <li>Права администратора</li>
+  </ul>
+
+  <h3>Три программы по порядку</h3>
+
+  <h4>Шаг 1. Установите Node.js</h4>
+  <p>Скачайте с <strong>nodejs.org</strong> — нажмите кнопку «Get Node.js». Скачается файл .msi. Запустите. В шаге «Tools for Native Modules» поставьте галку «Automatically install the necessary tools».</p>
+  <p>После установки откройте командную строку (Пуск → cmd) и проверьте:</p>
+  <div class="prompt-block">node --version
+npm --version</div>
+
+  <h4>Шаг 2. Установите Git (+ Git Bash)</h4>
+  <p>Скачайте с <strong>git-scm.com</strong>. В установщике везде нажимайте Next, настройки по умолчанию. Главное — не снимать галку «Git Bash Here».</p>
+  <p>После установки найдите в меню Пуск программу <strong>Git Bash</strong> — это чёрное окно с командной строкой.</p>
+
+  <div class="warning">
+    <strong>Важно про Git Bash:</strong> Ctrl+C и Ctrl+V не работают. Вставить — правый клик → Paste. Скопировать — выделить мышкой.
+  </div>
+
+  <h4>Шаг 3. Установите Claude Code (в Git Bash)</h4>
+  <div class="prompt-block">npm install -g @anthropic-ai/claude-code</div>
+  <p>Закройте Git Bash, откройте заново, проверьте:</p>
+  <div class="prompt-block">claude --version</div>
+
+  <h4>Первый запуск</h4>
+  <div class="prompt-block">claude</div>
+  <p>Откроется браузер — войдите email и паролем. После «Authentication successful» вернитесь в Git Bash.</p>
+
+  <h4>Финальная проверка</h4>
+  <div class="prompt-block">node --version
+npm --version
+git --version
+claude --version</div>
+
+  <p>Потом откройте десктопное приложение Claude — новая вкладка <strong>Code</strong>.</p>
+
+  <div class="task-box">
+    <div class="task-label">Чек-лист к следующему уроку</div>
+    <ul class="checklist">
+      <li>Все 4 программы установлены, финальная проверка прошла</li>
+      <li>Запущен claude, вход в аккаунт через браузер</li>
+      <li>Во вкладке Code виден знакомый интерфейс</li>
+      <li>Создана сессия в Local-среде, выбрана папка</li>
+      <li>Claude создал CLAUDE.md в папке</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ УРОК 15 ═══════════════════════ -->
+<section class="lesson" id="l15">
+  <div class="lesson-header">
+    <div class="lesson-number">15</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Claude Code · Часть 2</span>
+      <h2 class="lesson-title">Учим Claude вашему делу</h2>
+    </div>
+  </div>
+
+  <p class="lead">Skills для Claude Code умеют то, чего обычный чат не может: работают с файлами прямо на компьютере, запускают программы, подключаются к другим сервисам и берут оттуда данные.</p>
+
+  <h3>Как найти и установить skills</h3>
+  <p>Попросите Claude найти skills по вашей теме:</p>
+  <div class="prompt-block">Найди на GitHub лучшие skills для психологов</div>
+
+  <div class="prompt-label">Промт для установки любого skill</div>
+  <div class="prompt-block">Установи мне skills из репозитория [ВСТАВЬТЕ ССЫЛКУ].
+После установки:
+1. Расскажи что эти skills умеют — каждый по одной строке.
+2. Покажи какие команды появились и как их вызывать.
+3. Помоги настроить под мою работу — я занимаюсь [ниша].
+4. Предложи 2-3 первых задачи, которые я могу попробовать сегодня.
+Перед установкой — попроси подтверждение, если нужны платные ключи.</div>
+
+  <h3>Подборка проверенных skills</h3>
+
+  <h4>Документы и медиа</h4>
+  <ul class="plain">
+    <li><strong>MarkItDown (Microsoft)</strong> — конвертирует PDF, Word, Excel, YouTube в текст. Токены падают на 70%, ответы Claude точнее.</li>
+    <li><strong>Whisper (OpenAI)</strong> — расшифровывает аудио и видео. Работает локально, бесплатно, без ограничений по длине.</li>
+  </ul>
+
+  <h4>Тексты для сайта</h4>
+  <ul class="plain">
+    <li><strong>copywriting</strong> — продающие тексты по проверенным формулам</li>
+    <li><strong>page-cro</strong> — разбор страницы: где теряются посетители</li>
+    <li><strong>marketing-psychology</strong> — слова, которые цепляют</li>
+  </ul>
+
+  <h4>Видео</h4>
+  <ul class="plain">
+    <li><strong>HyperFrames</strong> — рилсы с титрами в вашем стиле, видео-отзывы, голос за кадром. Бесплатно.</li>
+    <li><strong>Remotion</strong> — альтернатива HyperFrames.</li>
+  </ul>
+
+  <h4>Стиль и дизайн</h4>
+  <ul class="plain">
+    <li><strong>Taste Skill</strong> — страницы в узнаваемом характере (спокойный/строгий/смелый)</li>
+    <li><strong>Awesome Design</strong> — правила оформления Apple, Nike, Spotify. Скажите «сделай в стиле Apple» — он применит настоящие правила.</li>
+    <li><strong>Prompt Master</strong> — пишет промты для 30 нейросетей (Claude, ChatGPT, Midjourney...)</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════ УРОК 16 ═══════════════════════ -->
+<section class="lesson" id="l16">
+  <div class="lesson-header">
+    <div class="lesson-number">16</div>
+    <div class="lesson-meta">
+      <span class="lesson-tag">Claude Code · Часть 3</span>
+      <h2 class="lesson-title">Бесконечные возможности для контента</h2>
+    </div>
+  </div>
+
+  <p class="lead">В этой части подключаем коннекторы для генерации картинок, видео, публикации на YouTube и аудита Instagram*. Всё внутри Claude — не нужно переключаться между сервисами.</p>
+
+  <h3>Что подключаем</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🖼</div>
+      <h5>Nano Banana</h5>
+      <p>Картинки от Google Gemini. Бесплатно до 500 запросов/день. Хорошо: портреты, реалистичные сцены. Слабо: текст на картинках.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✍️</div>
+      <h5>GPT-Image 2</h5>
+      <p>Картинки от OpenAI. От $0.05 за картинку. Лучший вариант когда нужен текст на изображении или сложная композиция.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h5>Higgsfield</h5>
+      <p>30+ моделей видео в одном (Sora, Veo, Kling). От $15/мес. Для тех кто делает видео регулярно.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📺</div>
+      <h5>Rube</h5>
+      <p>Claude выкладывает видео на ваш YouTube сам. Бесплатно. Через Composio — открывает 100+ сервисов.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h5>Windsor</h5>
+      <p>Аудит Instagram*, Google Ads и 300+ источников. 30 дней бесплатно, потом от $19/мес.</p>
+    </div>
+  </div>
+
+  <h3>Nano Banana: как подключить</h3>
+  <p>Откройте Claude Code в рабочей папке и отправьте промт. Claude сам ведёт по всем шагам — от получения API-ключа в Google AI Studio до тестовой картинки.</p>
+
+  <div class="warning">
+    <strong>Главное правило безопасности:</strong> API-ключ никогда не идёт в чат с Claude. Claude создаст файл .env, откроет в Блокноте — вы вписываете ключ руками. Claude его не видит.
+  </div>
+
+  <h3>Higgsfield: как подключить (через Customize)</h3>
+  <ol class="steps">
+    <li>Claude Code Desktop → Customize → Connectors → «+» → Add custom connector</li>
+    <li>Name: <code>Higgsfield</code></li>
+    <li>URL: <code>https://mcp.higgsfield.ai/mcp</code></li>
+    <li>Нажать Add → Connect → в браузере войти в Higgsfield → Allow</li>
+    <li>Переключить Generate Image, Generate Video, Display Result на Always approve</li>
+  </ol>
+
+  <h3>Rube (YouTube): как подключить</h3>
+  <ol class="steps">
+    <li>Customize → Connectors → «+» → Add custom connector</li>
+    <li>Name: <code>Rube</code> / URL: <code>https://rube.app/mcp</code></li>
+    <li>Connect → войти через Google-аккаунт, к которому привязан YouTube-канал</li>
+    <li>Разрешить доступ → переключить YOUTUBE_UPLOAD_VIDEO на Always approve</li>
+  </ol>
+
+  <h3>Windsor (Instagram*): как подключить</h3>
+  <ol class="steps">
+    <li>Customize → Connectors → «+» → поиск «Windsor» → Connect</li>
+    <li>Зарегистрироваться через Google на windsor.ai</li>
+    <li>Подключить Instagram* через Facebook* (нужен бизнес-аккаунт)</li>
+  </ol>
+
+  <div class="prompt-label">Запрос на аудит Instagram*</div>
+  <div class="prompt-block">Через Windsor собери полный аудит моего Instagram 
+за последние 30 дней. Покажи: топ-5 удачных постов и почему,
+топ-5 неудачных, средние охваты по типам контента,
+лучшее время публикации. В конце — 3 конкретные рекомендации.</div>
+
+  <div class="final-check">
+    <h4>✓ Курс пройден</h4>
+    <p>Теперь у вас есть полная рабочая система: Claude знает вас, помнит контекст, работает с вашими файлами, подключён к вашим сервисам, умеет генерировать картинки и видео, публикует на YouTube и делает всё это автоматически по расписанию.</p>
+  </div>
+
+  <p class="footnote">* Instagram и Facebook принадлежат компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg width="32" height="32" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="26" r="18" stroke="rgba(184,151,90,0.7)" stroke-width="1.8" fill="none"/>
+        <circle cx="28" cy="50" r="18" stroke="rgba(184,151,90,0.7)" stroke-width="1.8" fill="none"/>
+        <circle cx="52" cy="50" r="18" stroke="rgba(184,151,90,0.7)" stroke-width="1.8" fill="none"/>
+        <circle cx="40" cy="38" r="3.5" fill="rgba(184,151,90,0.9)"/>
+      </svg>
+      <span class="footer-school">Школа Экспертов</span>
+    </div>
+    <div class="footer-authors">Наталья Аубакирова · Людмила Креймер</div>
+    <div class="footer-socials">
+      <a href="https://t.me/shkola_ekspertov" class="footer-soc" target="_blank">✈ Telegram</a>
+      <a href="https://youtube.com/@shkolaexpertov?si=s-jHv4hovDUkN4vR" class="footer-soc" target="_blank">▶ YouTube</a>
+      <a href="https://max.ru/join/IXE8oD3i6Gd_HklgAJl3GT_2jKRJwap1Jval1oArG7g" class="footer-soc" target="_blank">◈ Max</a>
+      <a href="https://www.instagram.com/shkola_ekspertov?igsh=MTB4cGJla2J1d2h0cQ==" class="footer-soc" target="_blank">◎ Instagram*</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© 2026 · Школа Экспертов · Реальный проект</div>
+  </div>
+</footer>
+
+</body>
+</html>
